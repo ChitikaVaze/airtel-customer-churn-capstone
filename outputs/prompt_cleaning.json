@@ -1,0 +1,10 @@
+{
+    "processed_tickets": 300,
+    "first_ticket_id": "T0001",
+    "last_ticket_id": "T0302",
+    "chars_before": 28905,
+    "chars_after": 28469,
+    "exclamation_marks_removed": 327,
+    "blank_text_rows": 0,
+    "reduction_pct": 1.51
+}

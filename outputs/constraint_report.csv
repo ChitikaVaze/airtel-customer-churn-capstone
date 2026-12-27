@@ -1,0 +1,55 @@
+table,constraint_type,column,details
+plans,PRIMARY KEY,plan_id,Primary key position: 1
+plans,NOT NULL,plan_id,Column cannot contain NULL
+plans,NOT NULL,plan_name,Column cannot contain NULL
+plans,NOT NULL,line,Column cannot contain NULL
+plans,NOT NULL,monthly_price_inr,Column cannot contain NULL
+plans,NOT NULL,data_cap_gb,Column cannot contain NULL
+plans,UNIQUE,plan_id,Unique index: sqlite_autoindex_plans_2
+plans,UNIQUE,plan_name,Unique index: sqlite_autoindex_plans_1
+agents,PRIMARY KEY,agent_id,Primary key position: 1
+agents,NOT NULL,agent_id,Column cannot contain NULL
+agents,NOT NULL,agent_name,Column cannot contain NULL
+agents,NOT NULL,city,Column cannot contain NULL
+agents,NOT NULL,hours_before,Column cannot contain NULL
+agents,NOT NULL,hours_after,Column cannot contain NULL
+agents,UNIQUE,agent_id,Unique index: sqlite_autoindex_agents_1
+subscribers,PRIMARY KEY,subscriber_id,Primary key position: 1
+subscribers,NOT NULL,subscriber_id,Column cannot contain NULL
+subscribers,NOT NULL,name,Column cannot contain NULL
+subscribers,NOT NULL,phone,Column cannot contain NULL
+subscribers,NOT NULL,city,Column cannot contain NULL
+subscribers,NOT NULL,plan_id,Column cannot contain NULL
+subscribers,NOT NULL,contract,Column cannot contain NULL
+subscribers,NOT NULL,tenure_months,Column cannot contain NULL
+subscribers,NOT NULL,monthly_charges_inr,Column cannot contain NULL
+subscribers,NOT NULL,support_calls_30d,Column cannot contain NULL
+subscribers,DEFAULT,support_calls_30d,0
+subscribers,NOT NULL,autopay,Column cannot contain NULL
+subscribers,NOT NULL,retention_offer_declined,Column cannot contain NULL
+subscribers,NOT NULL,churned,Column cannot contain NULL
+subscribers,NOT NULL,country,Column cannot contain NULL
+subscribers,DEFAULT,country,'India'
+subscribers,FOREIGN KEY,plan_id,References plans.plan_id
+subscribers,UNIQUE,subscriber_id,Unique index: sqlite_autoindex_subscribers_2
+subscribers,UNIQUE,phone,Unique index: sqlite_autoindex_subscribers_1
+tickets,PRIMARY KEY,ticket_id,Primary key position: 1
+tickets,NOT NULL,ticket_id,Column cannot contain NULL
+tickets,NOT NULL,subscriber_id,Column cannot contain NULL
+tickets,NOT NULL,created_at,Column cannot contain NULL
+tickets,NOT NULL,category,Column cannot contain NULL
+tickets,NOT NULL,channel,Column cannot contain NULL
+tickets,NOT NULL,priority,Column cannot contain NULL
+tickets,NOT NULL,city,Column cannot contain NULL
+tickets,NOT NULL,agent_id,Column cannot contain NULL
+tickets,NOT NULL,text,Column cannot contain NULL
+tickets,FOREIGN KEY,agent_id,References agents.agent_id
+tickets,FOREIGN KEY,subscriber_id,References subscribers.subscriber_id
+tickets,UNIQUE,ticket_id,Unique index: sqlite_autoindex_tickets_1
+monthly_usage,PRIMARY KEY,subscriber_id,Primary key position: 1
+monthly_usage,NOT NULL,subscriber_id,Column cannot contain NULL
+monthly_usage,PRIMARY KEY,month,Primary key position: 2
+monthly_usage,NOT NULL,month,Column cannot contain NULL
+monthly_usage,NOT NULL,data_gb,Column cannot contain NULL
+monthly_usage,FOREIGN KEY,subscriber_id,References subscribers.subscriber_id
+monthly_usage,UNIQUE,"subscriber_id, month",Unique index: sqlite_autoindex_monthly_usage_1

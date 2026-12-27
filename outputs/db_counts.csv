@@ -1,0 +1,6 @@
+table,rows,expected_rows,status
+plans,8,8,PASS
+subscribers,2388,2388,PASS
+agents,30,30,PASS
+tickets,3568,3568,PASS
+monthly_usage,14328,14328,PASS

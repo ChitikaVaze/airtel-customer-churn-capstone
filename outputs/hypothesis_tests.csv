@@ -1,0 +1,6 @@
+test_id,description,statistic,df,p_value,decision
+T1,One-sample test: mean resolution time versus 24 hours,7.304176284104437,3491,3.439193180555653e-13,Reject H0
+T2,Weekday versus weekend mean resolution time,-1.3413185632874687,3490,0.17990432259572048,Fail to reject H0
+T3,Paired test: agent hours before versus after,4.818961631162931,29,4.194968268798839e-05,Reject H0
+T4,ANOVA: mean resolution time across four metro cities,12.381246932660217,3,4.963926223229926e-08,Reject H0
+T5,Chi-square: city versus support channel independence,42.39083903174848,6,1.53930138850566e-07,Reject H0

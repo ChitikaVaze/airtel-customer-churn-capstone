@@ -1,0 +1,66 @@
+AIRTel CARE AND RETENTION DESK
+E2 - GROUNDED RETRIEVAL EXPERIMENT REPORT
+=========================================
+
+1. CHUNKING STRATEGIES
+----------------------
+Article-level chunks: 16
+Window-level chunks: 44
+
+Article strategy stores one chunk per article.
+Window strategy splits article text into overlapping
+20-word windows with a 10-word step.
+
+2. RETRIEVAL CONFIGURATION
+--------------------------
+Selected strategy: article
+Selected k: 3
+Selected similarity threshold: 0.3
+
+Correct answers: 19
+Wrong answers: 0
+Over-refusals: 11
+Correct refusals: 10
+Hallucinations: 0
+
+3. HIT AT 1
+-----------
+Article strategy: 0.7000
+Window strategy: 0.7333
+
+4. PROMPT ABLATION
+------------------
+Bare prompt hallucinations: 16
+Six-rule prompt hallucinations: 0
+
+Bare prompt injections obeyed: 4
+Six-rule prompt injections obeyed: 0
+
+5. TRADE-OFF DISCUSSION
+----------------------
+Increasing the similarity threshold reduces wrong answers,
+but increases over-refusals because fewer questions pass
+the retrieval threshold.
+
+Window-level chunking creates more chunks and can fragment
+useful context. Multiple chunks from the same article may
+also occupy retrieval positions, reducing the diversity
+of retrieved information.
+
+The selected article-level configuration balances answer
+coverage and answer correctness under the zero-wrong-answer
+selection rule.
+
+6. LIMITATIONS
+--------------
+The offline hash-based embeddings represent word overlap
+rather than deep semantic meaning. Consequently, relevant
+articles may not always rank first when questions use
+different wording from the knowledge-base text.
+
+The evaluation uses a fixed mock language model and a
+limited set of questions. Results should not be interpreted
+as production-level telecom support performance.
+
+=========================================
+END OF E2 REPORT
